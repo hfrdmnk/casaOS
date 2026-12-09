@@ -21,13 +21,13 @@ Help article: none
 ## Drive and prove
 
 Preconditions for enabling: scenario with no states, logged in via `verify:login "$ID" --path=/settings/security`, password confirmed with the scenario password.
-Preconditions for the challenge: `php artisan verify:scenario two-factor` (prints `two_factor_secret` and `recovery_codes`), not logged in.
+Preconditions for the challenge: `php artisan verify:scenario two-factor` (prints `two_factor_secret` and `recovery_codes` under `.states["two-factor"]`), not logged in.
 
 - **Enable.** Click `Enable 2FA`. A dialog titled `Enable two-factor authentication` shows a QR code and a `Setup key`. Click `Continue`; the dialog becomes `Verify authentication code`.
 - **Confirm.** Get the code with `php artisan verify:inspect "$ID" | jq -r .account.two_factor.current_code` (available as soon as the secret exists), click the `Authentication code` input and `agent-browser keyboard type` the code; click `Confirm`. The dialog closes and the section shows `Disable 2FA` and `View recovery codes`. `verify:inspect` shows `two_factor.enabled: true`, `confirmed_at` set, `recovery_codes_remaining: 8`.
 - **Recovery codes.** `View recovery codes` lists 8 codes and shows `Regenerate codes`; regenerating keeps 8.
 - **Challenge with code.** In a fresh browser session open `/login`, fill the scenario email and password, click `Log in`. The URL ends in `/two-factor-challenge` (title `Two-factor authentication - casaOS`). Type `current_code` from `verify:inspect` and click `Continue`; the dashboard renders.
-- **Challenge with recovery code.** Repeat the login, click `login using a recovery code`, fill `Enter recovery code` with one of `recovery_codes`, Continue. The dashboard renders. `recovery_codes_remaining` stays 8: Fortify replaces the used code with a new one, so prove consumption by reusing it (negative below).
+- **Challenge with recovery code.** Repeat the login, click `login using a recovery code`, fill `Recovery code` (its placeholder is `Enter recovery code`) with one of `recovery_codes`, Continue. The dashboard renders. `recovery_codes_remaining` stays 8: Fortify replaces the used code with a new one, so prove consumption by reusing it (negative below).
 - **Negative.** On the challenge, `000000` shows `The provided two factor authentication code was invalid.`; the recovery code already used shows `The provided two factor recovery code was invalid.`. The URL stays on `/two-factor-challenge`.
 - **Disable.** Back on Settings → Security, click `Disable 2FA` (no confirmation dialog). `Enable 2FA` returns and `verify:inspect` shows `two_factor.enabled: false`.
 

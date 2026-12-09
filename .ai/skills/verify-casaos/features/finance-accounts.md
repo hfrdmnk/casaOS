@@ -24,7 +24,7 @@ Preconditions:
 
 - Scenario with `finance-imported` (account `Verify Checking`, balance 2934.60 with a 2026-10-03 snapshot). `verify:login "$ID" --path=/finance/accounts`.
 
-- **Balance.** The list shows `Verify Checking` at CHF 2’934.60; the detail page's `account-balance` matches `verify:inspect` `balance_today`.
+- **Balance.** The list shows `Verify Checking` at CHF 2'934.60; the detail page's `account-balance` matches `verify:inspect` `balance_today`.
 - **Chart.** `balance-chart` reads `-65.40 (-2.2%) since 1 Oct 2026` under `All` (the scenario's history starts 2026-10-01, so which range buttons show depends on today); `1M` switches the caption to `past month`.
 - **Create and edit.** `New account` with a name and type `Investment (balance only)`, `Create account`: the account page opens and the list shows `—` for its transactions. `Edit` renames it (`Save`).
 - **Matching snapshot.** Save balance `2934.60` for 2026-10-04: toast `Balance saved.`, the new row reads `matches`.

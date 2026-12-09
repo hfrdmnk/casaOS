@@ -25,7 +25,7 @@ Preconditions:
 
 - **Render.** Open the login URL. `agent-browser get title` is `Dashboard - casaOS`; `agent-browser get url` ends in `/`.
 - **User menu.** Click the avatar (`agent-browser find role button click --name "Account menu"`). The menu shows the scenario name, `Settings` and `Log out`. Choose `Settings`; the title becomes `Profile settings - casaOS`.
-- **Top bar.** Click the `Overview` link; the title is `Dashboard - casaOS` again.
+- **Top bar.** Click the `Overview` link; the title is `Dashboard - casaOS` again. Click `More`, wait for a visible menu item, choose `Subscriptions`: the title is `Subscriptions - casaOS`. Click the logo (`find role link click --name "casaOS"`): `Dashboard - casaOS`.
 - **Negative.** In a fresh session (`AGENT_BROWSER_SESSION=verify-guest-$ID agent-browser open "$APP_URL/"`), the URL ends in `/login`. Or `curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$APP_URL/"` prints `302 .../login`.
 
 ## Evidence

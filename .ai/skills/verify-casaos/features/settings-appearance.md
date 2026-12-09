@@ -22,7 +22,7 @@ Preconditions:
 - **Dark.** Click `Dark`. `agent-browser eval "document.documentElement.classList.contains('dark')"` returns `true`; screenshot.
 - **Persist.** Reload; still `true`. `agent-browser cookies get` (or `eval "document.cookie"`) shows `appearance=dark`.
 - **Light.** Click `Light`; the check returns `false`.
-- **System.** Click `System` (`aria-pressed` moves to it). `agent-browser set media dark`: the check returns `true`; `set media light`: `false`.
+- **System.** Click `System` (`aria-pressed` moves to it). `agent-browser set media dark`, then `agent-browser wait --fn "document.documentElement.classList.contains('dark')"` passes; `set media light`, then `wait --fn "!document.documentElement.classList.contains('dark')"` passes.
 
 ## Evidence
 
@@ -31,4 +31,4 @@ Preconditions:
 ## Gotchas
 
 - Appearance is browser state, not user state; `verify:inspect` does not change. Each new browser session starts at `system`.
-- `System` follows the headless browser's color scheme (light by default).
+- `System` follows the headless browser's color scheme (light by default). The `dark` class changes a moment after `set media`, so an `eval` right after it can still read the previous scheme; wait for it instead.

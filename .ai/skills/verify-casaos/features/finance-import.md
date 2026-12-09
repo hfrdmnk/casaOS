@@ -36,7 +36,7 @@ Preconditions:
 - **Pending completed.** With the fixture, upload `tests/Fixtures/finance/two-products-later.csv`: Created 2, Updated 1 (Kiosk completed in place), `Removed as reverted` 1 (Train ticket), `Skipped as duplicate` 3.
 - **Undo.** An earlier batch's `Undo import` is disabled with `Undo the later import of <file> first.` Undo newest first (native confirm `Undo this import? …`, toast `Import undone.`, the date line under the heading ends ` · undone`): `transactions.total` drops to 0, `batches[*].undone` true, no snapshots left.
 - **Mapping edit.** On Import, the mapping name links to `/finance/mappings/<id>/edit` (`Edit mapping <name> - casaOS`); encoding, delimiter and `Lines to skip before the header` are disabled; `Save changes` toasts `Mapping updated.` and returns to Import.
-- **Negative.** Upload `tests/Fixtures/finance/simple.csv` and save a mapping for it (the guesses fit; one `New account…`), import it, then upload `tests/Fixtures/finance/broken.csv` (same shape, two bad rows). The red alert reads `2 of 3 rows could not be read. Nothing was imported.` with `Line 3 (<mapping>): Date …` and `Line 4 (<mapping>): Amount …`; `transactions.total` and the batch count are unchanged. Without a saved mapping for the shape, broken.csv only opens the wizard. Another user's `/finance/import/<upload>` is a 404 page.
+- **Negative.** Upload `tests/Fixtures/finance/simple.csv` and save a mapping for it (the guesses fit; one `New account…`; wait for `parse-summary` first, see Gotchas), import it, then upload `tests/Fixtures/finance/broken.csv` (same shape, two bad rows). The red alert reads `2 of 3 rows could not be read. Nothing was imported.` with `Line 3 (<mapping>): Date …` and `Line 4 (<mapping>): Amount …`; `transactions.total` and the batch count are unchanged. Without a saved mapping for the shape, broken.csv only opens the wizard. Another user's `/finance/import/<upload>` is a 404 page.
 
 ## Evidence
 
@@ -46,5 +46,6 @@ Preconditions:
 ## Gotchas
 
 - The confirm dialogs (`Undo import`, delete) are native `window.confirm`. Stub it before clicking with `agent-browser eval "window.confirm=()=>true"`, or run `agent-browser dialog accept` right after the click; before the click it fails with `No dialog is showing`, and while the dialog is open other commands hang.
+- `Save mapping` stays disabled until a preview request completes: the column guesses arrive with the first preview, and every field change cancels the pending one. Wait for `[data-test=parse-summary]` after the last change before clicking it; a click on the disabled button does nothing, yet `find … click` still prints `Done`.
 - Uploads live under `storage/app/private/finance-imports/<user>/<uuid>/` until imported; another user's upload id is a 404.
 - `Started Date`-style datetime columns need the format `Y-m-d H:i:s`; the time is kept and is part of the de-duplication fingerprint.
