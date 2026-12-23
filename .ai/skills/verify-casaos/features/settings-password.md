@@ -32,5 +32,5 @@ Preconditions:
 
 ## Gotchas
 
-- `verify:login` does not confirm the password, so the gate always shows first; that is the expected path.
+- `verify:login` does not confirm the password, so in a fresh browser session the gate shows first; that is the expected path. A session that already confirmed within the last 3 hours keeps the confirmation through another `verify:login` and skips the gate, so start each run with a new session (`agent-browser close` first).
 - `PUT /settings/password` is throttled to 6 per minute and login to 5 per minute per email and IP; repeated failed attempts in one run lock you out briefly.
