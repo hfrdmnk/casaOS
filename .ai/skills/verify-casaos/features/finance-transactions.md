@@ -23,7 +23,7 @@ Preconditions:
 - Scenario with `finance-imported`. `verify:login "$ID" --path=/finance/transactions`.
 
 - **Categorize.** `agent-browser select 'select[aria-label="Category for Migros"]' Groceries` (`find` has no `select` action); toast `Category saved.`. `verify:inspect` `.finance.transactions.uncategorized` drops by one.
-- **Filter.** `agent-browser select '#filter-category' Uncategorized`, `Apply filters`: `result-count` reads `1–3 of 3` and Migros is gone. Search `coffee` (category back to `All categories`): one row with a `pending` badge; `Card payment abroad` shows its 0.10 fee.
+- **Filter.** `agent-browser select '#filter-category' Uncategorized`, `Apply filters`: `result-count` reads `1–3 of 3` and Migros is gone. Search `coffee` (category back to `All categories`): one row with a `pending` badge. Search `card`: the one row, `Card payment abroad`, shows `CHF 0.10` in the Fee column.
 - **Account link.** On the account page, `All transactions` opens `/finance/transactions?account=<id>`.
 - **Categories.** Add `Travel`; rename it; delete it (accept the native confirm: `agent-browser dialog accept`, or stub `window.confirm` with `eval` before clicking).
 - **Negative.** As a second scenario user, `PATCH /finance/transactions/<id>` of the first user (or open the first user's account) returns 404; their list reads `No transactions match.`.
@@ -32,3 +32,7 @@ Preconditions:
 
 - `transactions-categorized.png`, `transactions-filtered.png`, `categories.png`
 - `inspect-before.json`, `inspect-after.json`
+
+## Gotchas
+
+- After `Apply filters`, `result-count` still shows the previous result until the visit finishes, so a wait on a count the old filter also had (`1–1 of 1` from `coffee` to `card`) passes too early. Wait for the URL first: `agent-browser wait --fn "location.search.includes('search=card')"`.
